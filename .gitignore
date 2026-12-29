@@ -39,6 +39,8 @@ secrets/
 .DS_Store
 Thumbs.db
 *.log
+!resources/fixtures/logs/
+!resources/fixtures/logs/*.log
 
 # Local test artifacts
 .tmp_*
