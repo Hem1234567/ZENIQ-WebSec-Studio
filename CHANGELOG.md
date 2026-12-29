@@ -24,4 +24,7 @@ All notable changes to ZENIQ WebSec Studio are documented here.
 
 ### Verification record
 
-See [ROADMAP.md](ROADMAP.md) for what was verified locally and what remains to be verified on a Windows 10/11 desktop. GitHub publication details (repository, commit, CI run, release links) will be recorded here when the push/CI step completes.
+See [ROADMAP.md](ROADMAP.md) for what was verified locally and what remains to be verified on a Windows 10/11 desktop.
+
+- Local verification: 62 backend pytest passed; 20 Vitest tests passed; typecheck, ESLint and production build passed; PyInstaller backend built and smoke-tested; electron-builder produced `ZENIQ-WebSec-Studio-Setup.exe` and `ZENIQ-WebSec-Studio-Portable.exe` plus `SHA256SUMS.txt` and `build-manifest.json`; packaged unpacked app started its bundled backend successfully.
+- GitHub publication: remote `origin` = `https://github.com/Hem1234567/ZENIQ-WebSec-Studio.git`. Push is **blocked**: no GitHub authentication is available in the build environment (not logged in with `gh`, no token, no cached git credentials). CI workflows exist but have not run. CI run links and release URLs must be added after the first push.

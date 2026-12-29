@@ -13,8 +13,12 @@ let backendProcess: ChildProcess | null = null;
 let backendInfo: { backendUrl: string; token: string; version: string; mode: "development" | "packaged"; dataDir: string } | null = null;
 
 function resolveDataDir(): string {
-  if (process.env.ZENIQ_PORTABLE_DIR) {
-    return path.join(process.env.ZENIQ_PORTABLE_DIR, "ZENIQ-Data");
+  if (process.env.ZENIQ_DATA_DIR) {
+    return process.env.ZENIQ_DATA_DIR;
+  }
+  const portableDir = process.env.ZENIQ_PORTABLE_DIR || process.env.PORTABLE_EXECUTABLE_DIR;
+  if (portableDir) {
+    return path.join(portableDir, "ZENIQ-Data");
   }
   const base = process.env.LOCALAPPDATA || path.join(app.getPath("home"), "AppData", "Local");
   return path.join(base, "ZENIQ-WebSec-Studio");
@@ -77,7 +81,8 @@ async function startBackend(): Promise<void> {
     ZENIQ_PORT: String(port),
     ZENIQ_AUTH_TOKEN: token,
     ZENIQ_DATA_DIR: dataDir,
-    ZENIQ_PORTABLE_DIR: process.env.ZENIQ_PORTABLE_DIR || "",
+    ZENIQ_PORTABLE_DIR: process.env.ZENIQ_PORTABLE_DIR || process.env.PORTABLE_EXECUTABLE_DIR || "",
+    ZENIQ_LOG_FILE: path.join(dataDir, "logs", "backend.log"),
     PYTHONUNBUFFERED: "1",
   };
   // In development, a dedicated browser-dev backend (ZENIQ_DEV_NO_AUTH=1) may be used when explicitly requested.
@@ -89,17 +94,15 @@ async function startBackend(): Promise<void> {
   if (exe) {
     const args = [...exe.args];
     if (!app.isPackaged) args.push("--port", String(port));
+    const logDir = path.join(dataDir, "logs");
+    fs.mkdirSync(logDir, { recursive: true });
     backendProcess = spawn(exe.command, args, {
       cwd: exe.cwd,
       env,
       windowsHide: true,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", "ignore", "ignore"],
     });
-    const logDir = path.join(dataDir, "logs");
-    fs.mkdirSync(logDir, { recursive: true });
-    const logStream = fs.createWriteStream(path.join(logDir, "backend.log"), { flags: "a" });
-    backendProcess.stdout?.pipe(logStream);
-    backendProcess.stderr?.pipe(logStream);
+    // Backend writes its own log file (ZENIQ_LOG_FILE) so output is captured even for PyInstaller onefile children.
     backendProcess.on("exit", (code) => {
       backendProcess = null;
       if (code !== 0 && code !== null && mainWindow && !mainWindow.isDestroyed()) {
@@ -185,7 +188,7 @@ function createWindow(): void {
     minHeight: 700,
     backgroundColor: "#080D16",
     title: "ZENIQ WebSec Studio",
-    icon: path.join(__dirname, "..", "resources", "icons", "icon.ico"),
+    icon: path.join(__dirname, "..", "..", "resources", "icons", "icon.ico"),
     show: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
@@ -202,7 +205,7 @@ function createWindow(): void {
   if (isDev && devUrl) {
     void mainWindow.loadURL(devUrl);
   } else {
-    void mainWindow.loadFile(path.join(__dirname, "..", "dist", "renderer", "index.html"));
+    void mainWindow.loadFile(path.join(__dirname, "..", "..", "dist", "renderer", "index.html"));
   }
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {

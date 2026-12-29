@@ -48,7 +48,22 @@ def redact_headers(headers: dict[str, str]) -> dict[str, str]:
 
 
 def setup_logging() -> None:
+    import os
+    from pathlib import Path
+
+    from . import config
+
+    handlers: list[logging.Handler] = [logging.StreamHandler()]
+    try:
+        log_file = Path(os.environ.get("ZENIQ_LOG_FILE") or (config.data_dir() / "logs" / "backend.log"))
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+        handlers.append(logging.FileHandler(log_file, encoding="utf-8"))
+    except OSError:
+        pass
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        handlers=handlers,
+        force=True,
     )
+    logging.getLogger("zeniq").setLevel(logging.INFO)

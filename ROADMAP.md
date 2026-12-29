@@ -11,8 +11,9 @@
 | ESLint (`npm run lint`) | Pass |
 | Vitest + React Testing Library (`npm test`) | 20 passed (3 files) |
 | Renderer + Electron main build (`npm run build`) | Pass |
-| Frozen backend (`dist-backend/zeniq-backend.exe`) | Built with PyInstaller; health smoke test run locally |
-| Installer and portable EXE (`release/`) | Built with electron-builder (see `release/build-manifest.json` for hashes) |
+| Frozen backend (`dist-backend/zeniq-backend.exe`) | Built with PyInstaller (74.5 MB); smoke test passed: `/api/system/health` 200, unauthenticated `/api/system/info` 401, authenticated `/api/system/info` and `/api/browser/fixtures` 200 |
+| Installer and portable EXE (`release/`) | Built with electron-builder: `ZENIQ-WebSec-Studio-Setup.exe` (157,487,545 bytes) and `ZENIQ-WebSec-Studio-Portable.exe` (157,230,938 bytes); unsigned; hashes in `release/SHA256SUMS.txt` and `release/build-manifest.json` |
+| Packaged app smoke test (`release/win-unpacked/ZENIQ WebSec Studio.exe`) | Started with an isolated `ZENIQ_DATA_DIR`; bundled backend started on 127.0.0.1:8765, wrote `logs/backend.log` and created `zeniq.db`; processes terminated cleanly afterwards. Cold start took ~25-30 s in this environment (PyInstaller onefile extraction). The GUI window was not visually reviewed. |
 
 ### Not verifiable in the build environment — must be checked on a Windows 10/11 desktop
 
@@ -42,4 +43,16 @@
 
 ## GitHub publication status
 
-Track the exact publish state, commit hash, CI run and artifact links in `CHANGELOG.md` once publishing is attempted/completed.
+- Remote configured: `origin` -> `https://github.com/Hem1234567/ZENIQ-WebSec-Studio.git`.
+- Local git repository initialized on branch `main` with the full initial commit.
+- **Push blocked in this environment.** `gh auth status` reports "You are not logged into any GitHub hosts"; no `GITHUB_TOKEN` / `GH_TOKEN` is set; `git push` with terminal prompts disabled fails with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. `git -c credential.helper= ls-remote origin` exits 0 with no refs, so anonymous access to the repository does not grant write permission.
+- To publish once credentials are available, run from the project folder:
+
+```bash
+gh auth login
+# or: set GITHUB_TOKEN / configure git credential manager
+git push -u origin main
+git tag v1.0.0 && git push origin v1.0.0   # starts windows-build.yml + release.yml
+```
+
+- CI run URL, release asset links and the pushed commit hash must be recorded here and in `CHANGELOG.md` after the push succeeds. No CI run has been observed yet.

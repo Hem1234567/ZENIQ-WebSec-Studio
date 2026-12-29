@@ -6,7 +6,7 @@
   "private": true,
   "author": "ZENIQ WebSec Studio",
   "license": "MIT",
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/main/main.js",
   "scripts": {
     "dev": "vite",
     "dev:backend": "node scripts/dev-backend.mjs",

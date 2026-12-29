@@ -125,7 +125,8 @@ def run() -> None:
 
     port = int(os.environ.get("ZENIQ_PORT", config.DEFAULT_PORT))
     # Pass the app object directly so frozen (PyInstaller) builds do not need import strings.
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info", ws_ping_interval=20, ws_ping_timeout=20)
+    # log_config=None keeps our root handlers so uvicorn output also reaches the backend log file.
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info", log_config=None, ws_ping_interval=20, ws_ping_timeout=20)
 
 
 if __name__ == "__main__":
