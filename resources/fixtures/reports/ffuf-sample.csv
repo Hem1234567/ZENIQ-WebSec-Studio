@@ -1,0 +1,3 @@
+input,url,status,length,words,lines,duration,redirectlocation,content-type
+admin,https://fixture.example.test/admin,200,1200,140,42,123ms,,text/html
+api,https://fixture.example.test/api,301,220,12,8,88ms,/api/,text/html

@@ -1,0 +1,47 @@
+{
+  "@programName": "ZAP",
+  "@version": "2.15.0",
+  "site": [
+    {
+      "@name": "https://fixture.example.test",
+      "alerts": [
+        {
+          "pluginid": "10021",
+          "alert": "X-Content-Type-Options Header Missing",
+          "riskdesc": "Low (Medium)",
+          "confidence": "Medium",
+          "desc": "<p>The anti-MIME-Sniffing header X-Content-Type-Options was not set.</p>",
+          "solution": "<p>Ensure that the application sets X-Content-Type-Options to nosniff.</p>",
+          "reference": "https://owasp.org/www-project-secure-headers/",
+          "cweid": "693",
+          "instances": [
+            {
+              "uri": "https://fixture.example.test/",
+              "method": "GET",
+              "param": "",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "pluginid": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "riskdesc": "Medium (High)",
+          "confidence": "High",
+          "desc": "<p>Content Security Policy (CSP) is an added layer of security.</p>",
+          "solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+          "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+          "cweid": "693",
+          "instances": [
+            {
+              "uri": "https://fixture.example.test/",
+              "method": "GET",
+              "param": "",
+              "evidence": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

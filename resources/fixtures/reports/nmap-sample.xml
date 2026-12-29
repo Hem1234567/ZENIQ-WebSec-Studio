@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sV -oX sample.xml 192.0.2.10" start="1768471200" version="7.95">
+<host starttime="1768471200" endtime="1768471210">
+  <status state="up"/>
+  <address addr="192.0.2.10" addrtype="ipv4"/>
+  <hostnames><hostname name="fixture.example.test" type="PTR"/></hostnames>
+  <ports>
+    <port protocol="tcp" portid="443"><state state="open" reason="syn-ack"/><service name="https" product="TestServer" version="1.2.3"/></port>
+    <port protocol="tcp" portid="80"><state state="closed" reason="reset"/><service name="http"/></port>
+  </ports>
+</host>
+</nmaprun>

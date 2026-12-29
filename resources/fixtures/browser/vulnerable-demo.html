@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ZENIQ Local Fixture - Vulnerable Demo</title>
+<meta name="generator" content="wordpress 5.0">
+<script src="http://insecure.example.com/legacy.js"></script>
+<!-- TODO: remove the debug password hint before production -->
+</head><body>
+<h1>Local fixture page</h1>
+<p>This synthetic page is served from a fixture directory and is used only to demonstrate static inspection.</p>
+<form action="/login" method="post">
+  <input name="username" autocomplete="username">
+  <input name="password" type="password" autocomplete="current-password">
+  <button type="submit">Sign in</button>
+</form>
+<a href="https://example.org/docs">Documentation</a>
+<a href="http://insecure.example.com/help">Insecure help link</a>
+<img src="http://cdn.example.com/logo.png" alt="fixture">
+<script>localStorage.setItem('demo_value', 'fixture'); console.log('fixture loaded');</script>
+</body></html>

@@ -1,0 +1,11 @@
+GET / HTTP/1.1
+Host: fixture.example.test
+Authorization: Bearer FIXTURE-BEARER-TOKEN
+Cookie: sid=FIXTURE-COOKIE
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Server: FixtureServer/1.0
+Set-Cookie: sid=FIXTURE-COOKIE; Path=/
+
+<html><head><title>Raw fixture</title></head><body><form action="/login" method="post"><input name="user"></form></body></html>

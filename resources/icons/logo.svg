@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ZENIQ WebSec Studio">
+  <rect x="10" y="10" width="492" height="492" rx="112" fill="#080D16" stroke="#223247" stroke-width="6"/>
+  <polygon points="256,104 397,175 385,302 327,369 256,407 185,369 127,302 115,175" fill="#111D2B" stroke="#36B9F5" stroke-width="11" stroke-linejoin="round"/>
+  <polygon points="256,150 352,197 344,288 304,335 256,360 208,335 168,288 160,197" fill="#12D6C5" fill-opacity="0.16"/>
+  <polyline points="184,261 236,317 333,205" fill="none" stroke="#12D6C5" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

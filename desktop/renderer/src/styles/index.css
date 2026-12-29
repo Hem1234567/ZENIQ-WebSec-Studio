@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg0: 8 13 22;
+  --c-bg1: 13 21 34;
+  --c-panel: 17 29 43;
+  --c-panel2: 22 37 54;
+  --c-border: 34 50 71;
+  --c-accent: 54 185 245;
+  --c-accent2: 18 214 197;
+  --c-text: 232 241 250;
+  --c-muted: 145 162 181;
+  --font-size: 14px;
+  color-scheme: dark;
+}
+
+:root.light {
+  --c-bg0: 240 244 249;
+  --c-bg1: 255 255 255;
+  --c-panel: 255 255 255;
+  --c-panel2: 241 246 251;
+  --c-border: 203 217 232;
+  --c-accent: 29 143 209;
+  --c-accent2: 14 158 144;
+  --c-text: 13 27 42;
+  --c-muted: 82 100 119;
+  color-scheme: light;
+}
+
+:root[data-density="compact"] {
+  --font-size: 13px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg0 text-ink font-sans text-base antialiased;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-border bg-bg0 px-2.5 py-1.5 text-sm text-ink placeholder:text-muted/70 outline-none focus:border-accent focus:ring-1 focus:ring-accent/40 disabled:opacity-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-md border border-border bg-panel2 px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent/60 hover:bg-panel2/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent/60 bg-accent/15 text-accent hover:bg-accent/25;
+  }
+  .btn-danger {
+    @apply border-danger/60 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-panel2;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-panel;
+  }
+  .mono {
+    @apply font-mono text-xs;
+  }
+  .table-base {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .table-base th {
+    @apply sticky top-0 z-10 border-b border-border bg-panel2 px-2.5 py-2 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .table-base td {
+    @apply border-b border-border/60 px-2.5 py-1.5 align-top;
+  }
+  .table-base tr:hover td {
+    @apply bg-panel2/50;
+  }
+}
