@@ -24,7 +24,10 @@ All notable changes to ZENIQ WebSec Studio are documented here.
 
 ### Verification record
 
-See [ROADMAP.md](ROADMAP.md) for what was verified locally and what remains to be verified on a Windows 10/11 desktop.
+See [ROADMAP.md](ROADMAP.md) for what was verified locally, in CI and what remains to be verified on a Windows 10/11 desktop.
 
 - Local verification: 62 backend pytest passed; 20 Vitest tests passed; typecheck, ESLint and production build passed; PyInstaller backend built and smoke-tested; electron-builder produced `ZENIQ-WebSec-Studio-Setup.exe` and `ZENIQ-WebSec-Studio-Portable.exe` plus `SHA256SUMS.txt` and `build-manifest.json`; packaged unpacked app started its bundled backend successfully.
-- GitHub publication: remote `origin` = `https://github.com/Hem1234567/ZENIQ-WebSec-Studio.git`. Push is **blocked**: no GitHub authentication is available in the build environment (not logged in with `gh`, no token, no cached git credentials). CI workflows exist but have not run. CI run links and release URLs must be added after the first push.
+- GitHub publication: repository <https://github.com/Hem1234567/ZENIQ-WebSec-Studio>, branch `main`, tag `v1.0.0` at commit `d0e1128`.
+- GitHub Actions: `CI` passed on `d0e1128` (run <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528076711>); `Windows Build` passed (<https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528348842>); `Release` passed (<https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528348901>).
+- GitHub Release: <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/releases/tag/v1.0.0> with unsigned `ZENIQ-WebSec-Studio-Setup.exe` (SHA-256 `bf943e5663704732d6e11cfc1c728fc220ed8ee982b0c115fe8bb4809ee2b6d3`), `ZENIQ-WebSec-Studio-Portable.exe` (SHA-256 `0b8ccf3a51e39256741f441729ec3abf53a5404af2f03cf6b008ae019659e3ff`), `SHA256SUMS.txt`, `build-manifest.json`, `latest.yml` and `.blockmap`. The Setup asset hash was verified after download.
+- CI-built executables were not run on a physical Windows 10/11 desktop here, and the GUI was not visually reviewed.

@@ -43,16 +43,28 @@
 
 ## GitHub publication status
 
-- Remote configured: `origin` -> `https://github.com/Hem1234567/ZENIQ-WebSec-Studio.git`.
-- Local git repository initialized on branch `main` with the full initial commit.
-- **Push blocked in this environment.** `gh auth status` reports "You are not logged into any GitHub hosts"; no `GITHUB_TOKEN` / `GH_TOKEN` is set; `git push` with terminal prompts disabled fails with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. `git -c credential.helper= ls-remote origin` exits 0 with no refs, so anonymous access to the repository does not grant write permission.
-- To publish once credentials are available, run from the project folder:
+- Remote: `origin` -> `https://github.com/Hem1234567/ZENIQ-WebSec-Studio.git`, branch `main`.
+- Repository: <https://github.com/Hem1234567/ZENIQ-WebSec-Studio>.
+- First release commit `4e12d40` failed `CI` (backend job) because `resources/fixtures/logs/sample-security.log` was excluded by the `*.log` and `logs/` ignore rules. Fixed in commit `d0e1128` (fixture tracked, `.gitignore` exceptions added).
+- Tag `v1.0.0` points at commit `d0e1128`.
 
-```bash
-gh auth login
-# or: set GITHUB_TOKEN / configure git credential manager
-git push -u origin main
-git tag v1.0.0 && git push origin v1.0.0   # starts windows-build.yml + release.yml
-```
+### Observed GitHub Actions runs
 
-- CI run URL, release asset links and the pushed commit hash must be recorded here and in `CHANGELOG.md` after the push succeeds. No CI run has been observed yet.
+| Workflow | Commit / tag | Result | Link |
+| --- | --- | --- | --- |
+| CI (run 1) | `4e12d40` | failure: backend job failed on missing log fixture; frontend job passed | <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52527432980> |
+| CI (run 2) | `d0e1128` | success: Backend tests (Python 3.10, Windows) and Frontend checks (Node 20, Windows) passed | <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528076711> |
+| Windows Build | tag `v1.0.0` (`d0e1128`) | success: pytest, frontend checks, PyInstaller backend, frozen backend smoke test, electron-builder packaging, checksums and artifact upload passed | <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528348842> |
+| Release | tag `v1.0.0` (`d0e1128`) | success: tests, build, packaging and GitHub Release published | <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/actions/runs/52528348901> |
+
+### CI-built Windows artifacts
+
+- Workflow artifact `zeniq-websec-studio-windows-x64` (Actions run 52528348842): Setup EXE, Portable EXE, `SHA256SUMS.txt`, `build-manifest.json`, blockmap, `latest.yml` and `dist-backend/zeniq-backend.exe` (retention 30 days).
+- GitHub Release: <https://github.com/Hem1234567/ZENIQ-WebSec-Studio/releases/tag/v1.0.0>
+  - `ZENIQ-WebSec-Studio-Setup.exe` (111,726,658 bytes), SHA-256 `bf943e5663704732d6e11cfc1c728fc220ed8ee982b0c115fe8bb4809ee2b6d3`
+  - `ZENIQ-WebSec-Studio-Portable.exe` (111,470,061 bytes), SHA-256 `0b8ccf3a51e39256741f441729ec3abf53a5404af2f03cf6b008ae019659e3ff`
+  - `dist-backend/zeniq-backend.exe` (from the artifact bundle; 27,688,278 bytes), SHA-256 `6eefb2ef874ed578b7e70577afd452d483fbc5bcf2c36ef8a85f6819950df6c4`
+  - `SHA256SUMS.txt`, `build-manifest.json`, `latest.yml`, `ZENIQ-WebSec-Studio-Setup.exe.blockmap`
+- The CI-built Setup asset was downloaded and its SHA-256 matched `SHA256SUMS.txt`.
+- CI artifacts are unsigned (`signing.signed = false`, no `CSC_LINK` secret) and were produced on a GitHub `windows-latest` runner. They were not executed on a physical Windows 10/11 desktop here, and the GUI was not visually reviewed.
+- The local build in `release/` (157 MB class, commit `4e12d40`) is older and differs from the CI release assets; use the release assets for distribution.
